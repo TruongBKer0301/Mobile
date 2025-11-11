@@ -1,20 +1,20 @@
 // app/signup.tsx
-import { FontAwesome, FontAwesome5, MaterialIcons } from '@expo/vector-icons';
+import { FontAwesome5, MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
-    Alert,
-    Image,
-    ImageBackground,
-    KeyboardAvoidingView,
-    Platform,
-    SafeAreaView,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  Image,
+  ImageBackground,
+  KeyboardAvoidingView,
+  Platform,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 
 export default function SignUpScreen() {
@@ -86,12 +86,12 @@ export default function SignUpScreen() {
               </View>
 
               <View style={styles.inputRow}>
-                <FontAwesome name="user" size={16} style={styles.icon} />
+                <FontAwesome5 name="user" size={16} style={styles.icon} />
                 <TextInput placeholder="name" placeholderTextColor="#9aa0a6" style={styles.input} value={name} onChangeText={setName} />
               </View>
 
               <View style={styles.inputRow}>
-                <FontAwesome name="phone" size={16} style={styles.icon} />
+                <FontAwesome5 name="phone" size={16} style={styles.icon} />
                 <TextInput placeholder="telephone number" placeholderTextColor="#9aa0a6" style={styles.input} value={telephone} onChangeText={setTelephone} keyboardType="phone-pad" />
               </View>
 
