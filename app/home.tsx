@@ -18,27 +18,26 @@ export default function Home() {
         >
           <View style={styles.row}>
             <Banner />
-                </View>
+          </View>
 
-                <View style={styles.row}>
-                    <SearchHeader />
-                </View>
+          <View style={styles.row}>
+            <SearchHeader />
+          </View>
 
-                <View style={styles.row}>
-                    <ProductList />
-                </View>
-                
-                <View style={styles.row}>
-                    <Category />
-                </View>
-                
-                <View style={styles.bottomPadding} />
-
-                <View style={styles.navigatorContainer}>
-                    <BottomNavigator activeTab="home" />
-                </View>
+          <View style={styles.row}>
+            <ProductList />
+          </View>
+          
+          <View style={styles.row}>
+            <Category />
+          </View>
+          
+          <View style={styles.bottomPadding} />
         </ScrollView>
         
+        <View style={styles.navigatorContainer}>
+          <BottomNavigator activeTab="home" />
+        </View>
       </View>
     </SafeAreaView>
   );

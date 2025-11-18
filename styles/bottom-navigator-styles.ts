@@ -1,4 +1,7 @@
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
+
+const { width } = Dimensions.get('window');
+const iconContainerSize = width > 768 ? 60 : 50;
 
 export const styles = StyleSheet.create({
   container: {
@@ -6,8 +9,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     backgroundColor: '#B8D4A8',
-    paddingVertical: 12,
-    paddingHorizontal: 20,
+    paddingVertical: width > 768 ? 15 : 12,
+    paddingHorizontal: width * 0.05,
     borderTopWidth: 1,
     borderTopColor: '#A0C490',
     elevation: 8,
@@ -22,9 +25,9 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   iconContainer: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
+    width: iconContainerSize,
+    height: iconContainerSize,
+    borderRadius: iconContainerSize / 2,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: 'transparent',

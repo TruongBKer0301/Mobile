@@ -2,28 +2,33 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { Image, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import BottomNavigator from '../components/bottom-navigator';
 
 export default function FavoriteProducts() {
   const router = useRouter();
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#F9FBE7' }}>
-      {/* Header */}
-      <View style={{ flexDirection: 'row', alignItems: 'center', padding: 15 }}>
-        <Ionicons name="arrow-back" size={22} color="black" />
-        <Text style={{ fontSize: 18, fontWeight: 'bold', marginLeft: 10 }}>Favorite Products</Text>
-      </View>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#F9FBE7' }} edges={['top']}>
+      <View style={{ flex: 1 }}>
+        {/* Header */}
+        <View style={{ flexDirection: 'row', alignItems: 'center', padding: 15 }}>
+          <TouchableOpacity onPress={() => router.back()}>
+            <Ionicons name="arrow-back" size={22} color="black" />
+          </TouchableOpacity>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', marginLeft: 10 }}>Favorite Products</Text>
+        </View>
 
-      {/* Profile */}
-      <View style={{ alignItems: 'center', marginBottom: 10 }}>
-        <TouchableOpacity onPress={() => router.push('/profile')}>
-          <Image
-            source={{ uri: 'https://via.placeholder.com/80.png?text=Avatar' }}
-            style={{ width: 80, height: 80, borderRadius: 40 }}
-          />
-        </TouchableOpacity>
-        <Text style={{ fontWeight: '600', marginTop: 5 }}>@faridwisnu22</Text>
-      </View>
+        {/* Profile */}
+        <View style={{ alignItems: 'center', marginBottom: 10 }}>
+          <TouchableOpacity onPress={() => router.push('/profile')}>
+            <Image
+              source={{ uri: 'https://via.placeholder.com/80.png?text=Avatar' }}
+              style={{ width: 80, height: 80, borderRadius: 40 }}
+            />
+          </TouchableOpacity>
+          <Text style={{ fontWeight: '600', marginTop: 5 }}>@faridwisnu22</Text>
+        </View>
 
       {/* Search */}
       <View
@@ -79,30 +84,10 @@ export default function FavoriteProducts() {
       </ScrollView>
 
       {/* Bottom Navigation */}
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-around',
-          alignItems: 'center',
-          backgroundColor: '#DCE775',
-          height: 60,
-          borderTopLeftRadius: 15,
-          borderTopRightRadius: 15,
-        }}
-      >
-        <TouchableOpacity>
-          <Ionicons name="home-outline" size={25} color="black" />
-        </TouchableOpacity>
-        <TouchableOpacity>
-          <Ionicons name="heart" size={25} color="black" />
-        </TouchableOpacity>
-        <TouchableOpacity>
-          <Ionicons name="refresh-outline" size={25} color="black" />
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => router.push('/profile')}>
-          <Ionicons name="person-outline" size={25} color="black" />
-        </TouchableOpacity>
+      <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
+        <BottomNavigator activeTab="favorite" />
       </View>
     </View>
+    </SafeAreaView>
   );
 }

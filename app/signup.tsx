@@ -72,7 +72,7 @@ export default function SignUpScreen() {
         <SafeAreaView style={styles.safe}>
           <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 40 }}>
             <View style={styles.logoWrap}>
-              <Image source={require('../assets/images/react-logo.png')} style={styles.logo} />
+              <Image source={require('../assets/images/logo.png')} style={styles.logo} />
               <Text style={styles.brand}>BAR Motorcycle</Text>
             </View>
 
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   bg: { flex: 1, width: '100%', height: '100%' },
   safe: { flex: 1, justifyContent: 'center' },
   logoWrap: { alignItems: 'center', marginBottom: 8 },
-  logo: { width: 110, height: 70, marginBottom: 6 },
+  logo: { width: 235, height: 157, marginBottom: 6 },
   brand: { fontSize: 18, fontWeight: '700', color: '#0b3a1a' },
 
   card: {

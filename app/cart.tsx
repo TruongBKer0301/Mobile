@@ -4,13 +4,14 @@ import React, { useMemo, useState } from 'react';
 import {
     Image,
     Platform,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     TouchableOpacity,
     View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import BottomNavigator from '../components/bottom-navigator';
 
 export default function Cart({ navigation }) {
   const router = useRouter();
@@ -43,11 +44,11 @@ export default function Cart({ navigation }) {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#f2f2f2' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#f2f2f2' }} edges={['top']}>
       <View style={{ flex: 1 }}>
-        <ScrollView style={styles.screen} contentContainerStyle={[styles.container, { paddingBottom: 120 }]}>
+        <ScrollView style={styles.screen} contentContainerStyle={[styles.container, { paddingBottom: 180 }]}>
           <View style={styles.headerRow}>
-            <TouchableOpacity onPress={() => navigation?.goBack?.()} style={{ padding: 6 }}>
+            <TouchableOpacity onPress={() => router.back()} style={{ padding: 6 }}>
               <FontAwesome5 name="arrow-left" size={18} color="#333" />
             </TouchableOpacity>
             <Text style={{ fontWeight: '700', marginLeft: 6 }}>Cart</Text>
@@ -86,6 +87,11 @@ export default function Cart({ navigation }) {
             <FontAwesome5 name="shopping-cart" size={16} color="#fff" style={{ marginRight: 8 }} />
             <Text style={styles.checkoutText}>Checkout</Text>
           </TouchableOpacity>
+        </View>
+
+        {/* Bottom Navigator */}
+        <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
+          <BottomNavigator activeTab="cart" />
         </View>
       </View>
     </SafeAreaView>

@@ -12,6 +12,8 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import BottomNavigator from '../components/bottom-navigator';
 
 // DateTimePicker only on native; require at runtime so web bundler won't fail
 let DateTimePicker: any = null;
@@ -31,13 +33,15 @@ export default function ProfileScreen() {
   });
 
   return mode === 'account' ? (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.container}>
-      <View style={styles.headerRow}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <FontAwesome5 name="arrow-left" size={18} color="#333" />
-        </TouchableOpacity>
-        <Text style={styles.screenTitle}>Account Settings</Text>
-      </View>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#f2f2f2' }} edges={['top']}>
+      <View style={{ flex: 1 }}>
+        <ScrollView style={styles.screen} contentContainerStyle={[styles.container, { paddingBottom: 100 }]}>
+          <View style={styles.headerRow}>
+            <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
+              <FontAwesome5 name="arrow-left" size={18} color="#333" />
+            </TouchableOpacity>
+            <Text style={styles.screenTitle}>Account Settings</Text>
+          </View>
 
       <View style={styles.profileCard}>
         <Image source={require('../assets/images/avatar.jpg')} style={styles.avatar} />
@@ -98,7 +102,14 @@ export default function ProfileScreen() {
       </TouchableOpacity>
 
       <View style={{ height: 24 }} />
-    </ScrollView>
+        </ScrollView>
+
+        {/* Bottom Navigator */}
+        <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
+          <BottomNavigator activeTab="profile" />
+        </View>
+      </View>
+    </SafeAreaView>
   ) : (
     <EditProfile onBack={() => setMode('account')} user={user} onSave={(u) => { setUser(u); setMode('account'); }} />
   );

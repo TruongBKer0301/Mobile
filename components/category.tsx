@@ -1,7 +1,10 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Dimensions, Text, TouchableOpacity, View } from 'react-native';
 import { styles } from '../styles/category-styles';
+
+const { width } = Dimensions.get('window');
+const iconSize = width > 768 ? 36 : 30;
 
 interface CategoryItemProps {
   icon: string;
@@ -14,9 +17,9 @@ function CategoryItem({ icon, label, iconType = 'ionicons' }: CategoryItemProps)
     <TouchableOpacity style={styles.categoryItem}>
       <View style={styles.iconContainer}>
         {iconType === 'ionicons' ? (
-          <Ionicons name={icon as any} size={30} color="#333" />
+          <Ionicons name={icon as any} size={iconSize} color="#333" />
         ) : (
-          <MaterialCommunityIcons name={icon as any} size={30} color="#333" />
+          <MaterialCommunityIcons name={icon as any} size={iconSize} color="#333" />
         )}
       </View>
       <Text style={styles.categoryLabel}>{label}</Text>
@@ -38,7 +41,7 @@ export default function Category() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Kategori</Text>
+      <Text style={styles.title}>Categories</Text>
       
       <View style={styles.grid}>
         <View style={styles.row}>

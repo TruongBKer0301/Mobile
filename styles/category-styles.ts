@@ -1,12 +1,15 @@
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
+
+const { width } = Dimensions.get('window');
+const iconSize = width > 768 ? 80 : 60;
 
 export const styles = StyleSheet.create({
   container: {
     marginVertical: 15,
-    paddingHorizontal: 15,
+    paddingHorizontal: width * 0.04,
   },
   title: {
-    fontSize: 18,
+    fontSize: width > 768 ? 22 : 18,
     fontWeight: 'bold',
     color: '#333',
     marginBottom: 15,
@@ -14,7 +17,7 @@ export const styles = StyleSheet.create({
   grid: {
     backgroundColor: '#fff',
     borderRadius: 12,
-    padding: 15,
+    padding: width * 0.04,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -31,8 +34,8 @@ export const styles = StyleSheet.create({
     width: '22%',
   },
   iconContainer: {
-    width: 60,
-    height: 60,
+    width: iconSize,
+    height: iconSize,
     borderRadius: 12,
     backgroundColor: '#f5f5f5',
     justifyContent: 'center',
@@ -40,7 +43,7 @@ export const styles = StyleSheet.create({
     marginBottom: 8,
   },
   categoryLabel: {
-    fontSize: 11,
+    fontSize: width > 768 ? 13 : 11,
     color: '#333',
     textAlign: 'center',
   },

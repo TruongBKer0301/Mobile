@@ -1,13 +1,15 @@
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
+
+const { width } = Dimensions.get('window');
 
 export const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 15,
+    paddingHorizontal: width * 0.04,
     paddingVertical: 10,
     backgroundColor: '#fff',
-    gap: 15,
+    gap: width * 0.03,
   },
   searchContainer: {
     flex: 1,
@@ -23,13 +25,13 @@ export const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontSize: 14,
+    fontSize: width > 768 ? 16 : 14,
     color: '#333',
   },
   iconsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 15,
+    gap: width * 0.03,
   },
   iconButton: {
     padding: 4,

@@ -56,7 +56,7 @@ export default function LoginScreen() {
       >
         <SafeAreaView style={styles.safe}>
           <View style={styles.logoWrap}>
-            <Image source={require('../assets/images/react-logo.png')} style={styles.logo} resizeMode="contain" />
+            <Image source={require('../assets/images/logo.png')} style={styles.logo} resizeMode="contain" />
             <Text style={styles.brand}>BAR Motorcycle</Text>
             <Text style={styles.slogan}>Sparepart E-Commerce</Text>
           </View>
@@ -135,8 +135,8 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   logo: {
-    width: 120,
-    height: 80,
+    width: 235,
+    height: 157,
     marginBottom: 6,
   },
   brand: {

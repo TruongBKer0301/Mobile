@@ -8,7 +8,7 @@ export default function Banner() {
   return (
     <View style={styles.container}>
       <Image
-        source={require('../assets/images/banner.png')}
+        source={require('../assets/images/banner.jpg')}
         style={styles.banner}
         resizeMode="cover"
       />
